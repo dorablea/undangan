@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Salsa & Dimas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+SC:wght@500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="terkunci">
+
+<!-- COVER: halaman pertama yang dilihat tamu -->
+<section class="cover" id="cover">
+  <div class="garis-biru"></div>
+  <div class="oval">
+    <p class="judul" id="cv-judul"></p>
+    <h1 class="nama" id="cv-nama"></h1>
+    <p class="tgl" id="cv-tgl"></p>
+    <p class="kecil">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <div class="kotak-tamu" id="cv-tamu"></div>
+    <p class="kecil">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+    <button class="tombol" id="btn-buka">Buka Undangan</button>
+  </div>
+  <img class="buket kiri" src="assets/buket-lebar.png" alt="">
+  <img class="buket kanan" src="assets/buket-lebar.png" alt="">
+</section>
+
+<!-- ISI UNDANGAN: diisi otomatis oleh script.js dari data.js -->
+<main id="isi"></main>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
