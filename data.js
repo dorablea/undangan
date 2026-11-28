@@ -47,7 +47,7 @@ const DATA = {
 
   // RSVP & Ucapan di web (disimpan di Firebase, gratis). Cara bikinnya dijelaskan di chat.
   // Selama masih "", ucapan hanya tersimpan di HP sendiri (mode percobaan).
-  firebase: { projectId: "", apiKey: "" },
+  firebase: { projectId: "undangan-2ec5a", apiKey: "AIzaSyCa_02FOObycF_RuD7x3woqPFCPHx3Q8_E" },
 
   // Simpan di kalender tamu (format: tahun bulan tanggal T jam menit detik)
   kalender: { mulai: "20270214T080000", selesai: "20270214T140000", judul: "Pernikahan Salsa & Dimas" },
