@@ -30,5 +30,36 @@ const DATA = {
     nama: "Kediaman Mempelai Wanita",
     alamat: "Jl. Anggrek, RT 01 RW 10, Ds. Turirejo, Demak",
     maps: "https://www.google.com/maps/search/?api=1&query=Turirejo+Demak"   // <- ganti dengan link Google Maps lokasi asli
-  }
+  },
+
+  // ---------- FITUR TAMBAHAN (kosongkan "" atau [] kalau tidak mau dipakai) ----------
+
+  // Musik latar: upload file mp3 ke folder assets, lalu tulis namanya. Contoh: "assets/musik.mp3"
+  musik: "",
+
+  // Foto mempelai (tampil di bingkai oval). Contoh: "assets/salsa.jpg"
+  wanita_foto: "",
+  pria_foto: "",
+
+  // Galeri foto. Contoh: ["assets/foto1.jpg", "assets/foto2.jpg"]
+  galeri: [],
+
+  // Cerita cinta (boleh dikosongkan). Salin satu blok { ... } untuk menambah.
+  cerita: [
+    { waktu: "2020", judul: "Pertama Bertemu", teks: "Isi cerita pertama kali kalian bertemu." },
+    { waktu: "2025", judul: "Lamaran", teks: "Isi cerita saat Dimas melamar Salsa." }
+  ],
+
+  // Simpan di kalender tamu (format: tahun bulan tanggal T jam menit detik)
+  kalender: { mulai: "20270214T080000", selesai: "20270214T140000", judul: "Pernikahan Salsa & Dimas" },
+
+  // Konfirmasi kehadiran lewat WhatsApp. Nomor tanpa + dan tanpa 0 di depan: 62 lalu nomor.
+  // Contoh 0812-3456-7890 menjadi "6281234567890". Kosongkan "" untuk menyembunyikan.
+  whatsapp: "6281234567890",
+
+  // Amplop digital / hadiah. Kosongkan [] untuk menyembunyikan.
+  hadiah: [
+    { bank: "BCA", nomor: "1234567890", nama: "Salsabila Aqifa" },
+    { bank: "DANA", nomor: "081234567890", nama: "Adimas Ryuga" }
+  ]
 };
