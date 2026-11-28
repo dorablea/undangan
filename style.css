@@ -40,8 +40,8 @@ main{max-width:520px;margin:0 auto}
 .dan{font-family:"Allura",cursive;color:var(--teal);font-size:2rem}
 
 .sudut{display:block;width:24%}
-.sudut.atas{margin:-3.5rem -2rem 1rem auto}
-.sudut.bawah{transform:rotate(180deg);margin:1.5rem auto -3.5rem -2rem}
+.sudut.atas{margin:-3.5rem auto 1rem -2rem}
+.sudut.bawah{transform:rotate(180deg);margin:1.5rem -2rem -3.5rem auto}
 .acara{margin-bottom:2.2rem}
 .acara h3{font-family:"Allura",cursive;font-weight:400;font-size:2.2rem;line-height:1.3}
 .acara p{font-size:.9rem}
@@ -85,7 +85,14 @@ main{max-width:520px;margin:0 auto}
 .ucapan{border:1px solid var(--emas);border-radius:1rem;padding:.8rem 1rem;background:#fff9}
 .ucapan p{font-size:.9rem;margin-top:.2rem;overflow-wrap:anywhere}
 .lencana{float:right;font-size:.7rem;background:var(--teal);color:#fff;border-radius:1rem;padding:.1rem .7rem}
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.kal{display:block}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.zoom{transform:scale(.88)}
+.js .reveal.kiri{transform:translateX(-44px)}
+.js .reveal.kanan{transform:translateX(44px)}
+.js .fade{opacity:0;transition:opacity 1.8s ease}
 .js .reveal.tampil{opacity:1;transform:none}
-.galeri>*:nth-child(2n).reveal{transition-delay:.15s}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.musik{animation:none}.cover{transition:none}html{scroll-behavior:auto}}
+.js .fade.tampil{opacity:1}
+.bunga-pojok{animation:ayun 7s ease-in-out infinite alternate}
+@keyframes ayun{to{transform:translateY(8px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.bunga-pojok{animation:none}.js .reveal,.js .fade{opacity:1;transform:none;transition:none}.musik{animation:none}.cover{transition:none}html{scroll-behavior:auto}}
