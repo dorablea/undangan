@@ -41,19 +41,18 @@ const DATA = {
   wanita_foto: "",
   pria_foto: "",
 
-  // Galeri foto. Contoh: ["assets/foto1.jpg", "assets/foto2.jpg"]
-  galeri: [],
+  // Galeri 4 foto. Isi dengan nama file di folder assets, contoh: "assets/foto1.jpg". Kosong = kotak abu-abu.
+  galeri: ["", "", "", ""],
 
-  // Cerita cinta (boleh dikosongkan). Salin satu blok { ... } untuk menambah.
-  cerita: [
-    { waktu: "2020", judul: "Pertama Bertemu", teks: "Isi cerita pertama kali kalian bertemu." },
-    { waktu: "2025", judul: "Lamaran", teks: "Isi cerita saat Dimas melamar Salsa." }
-  ],
+
+  // RSVP & Ucapan di web (disimpan di Firebase, gratis). Cara bikinnya dijelaskan di chat.
+  // Selama masih "", ucapan hanya tersimpan di HP sendiri (mode percobaan).
+  firebase: { projectId: "", apiKey: "" },
 
   // Simpan di kalender tamu (format: tahun bulan tanggal T jam menit detik)
   kalender: { mulai: "20270214T080000", selesai: "20270214T140000", judul: "Pernikahan Salsa & Dimas" },
 
-  // Konfirmasi kehadiran lewat WhatsApp. Nomor tanpa + dan tanpa 0 di depan: 62 lalu nomor.
+  // WhatsApp untuk konfirmasi transfer amplop digital. Nomor tanpa + dan tanpa 0 di depan: 62 lalu nomor.
   // Contoh 0812-3456-7890 menjadi "6281234567890". Kosongkan "" untuk menyembunyikan.
   whatsapp: "6281234567890",
 
