@@ -27,7 +27,8 @@ const k = D.kalender;
 const linkKalender = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(k.judul)}&dates=${k.mulai}/${k.selesai}&ctz=Asia/Jakarta&location=${encodeURIComponent(D.tempat.alamat)}`;
 
 const hadiah = D.hadiah.length ? `
-<section class="bagian">
+<section class="bagian hadiah-sec">
+  <img class="hias a-daun" src="assets/daun-sudut.png" alt="">
   <h2 class="jb">Amplop Digital</h2>
   <p class="teks">Doa restu Anda sudah menjadi hadiah terindah. Namun bila ingin memberi tanda kasih, dapat melalui:</p>
   ${D.hadiah.map(h => `<div class="rekening"><b>${h.bank}</b><span>${h.nomor}</span><small>a.n. ${h.nama}</small>
@@ -39,6 +40,13 @@ const hadiah = D.hadiah.length ? `
 
 $("isi").innerHTML = `
 <section class="bagian awal">
+  <img class="hias a-kiri" src="assets/bunga-sudut.png" alt="">
+  <div class="pasangan">
+    <div class="lukisan"><img src="assets/pasangan.jpg" alt="Ilustrasi Salsa dan Dimas"></div>
+    <img class="bingkai" src="assets/bingkai-emas.png" alt="">
+    <img class="daun-kiri" src="assets/daun-buket.png" alt="">
+    <img class="daun-kanan" src="assets/daun-buket.png" alt="">
+  </div>
   <img class="gunungan" src="assets/gunungan.png" alt="">
   <p class="ayat">“${D.ayat}”</p>
   <p class="sumber">(${D.sumberAyat})</p>
@@ -54,9 +62,12 @@ $("isi").innerHTML = `
   ${foto(D.pria_foto, D.pria.nama, D.pria.ortu)}
   <p class="teks">${D.penutup}</p>
   <p class="salam">${D.salamTutup}</p>
+  <img class="hias a-kartu" src="assets/bunga-sudut.png" alt="">
+  <img class="hias a-mawar" src="assets/mawar.png" alt="">
+  <img class="hias a-peoni" src="assets/peoni.png" alt="">
 </section>
 
-<section class="bagian acara-wrap">
+<section class="bagian acara-wrap tint biru">
   <img class="sudut atas" src="assets/sudut-emas.png" alt="">
   <h2 class="jb">Save the Date</h2>
   <div class="hitung">
@@ -71,12 +82,14 @@ $("isi").innerHTML = `
   <img class="sudut bawah" src="assets/sudut-emas.png" alt="">
 </section>
 
-<section class="bagian">
+<section class="bagian galeri-sec">
+  <img class="hias a-daun-kiri" src="assets/daun-sudut.png" alt="">
   <h2 class="jb">Galeri</h2>
   <div class="galeri">${slotFoto}</div>
 </section>
 
-<section class="bagian">
+<section class="bagian tint pink rsvp">
+  <img class="hias a-rsvp" src="assets/bunga-sudut.png" alt="">
   <h2 class="jb">RSVP &amp; Ucapan</h2>
   <p class="teks">Mohon konfirmasi kehadiran dan tinggalkan doa terbaik untuk kedua mempelai.</p>
   <div class="form">
@@ -92,7 +105,9 @@ $("isi").innerHTML = `
 
 ${hadiah}
 
-<footer class="bagian akhir">
+<footer class="bagian akhir tint teal">
+  <img class="hias a-ranting-l" src="assets/daun-ranting.png" alt="">
+  <img class="hias a-ranting-r" src="assets/daun-ranting.png" alt="">
   <img src="assets/buket.png" alt="">
   <p class="nama-kecil">${D.panggilan.wanita} &amp; ${D.panggilan.pria}</p>
 </footer>`;
@@ -168,9 +183,9 @@ const pecah = (el, perKalimat) => {
 document.querySelectorAll("main .ayat, main .teks, main .salam").forEach(e => pecah(e, true));
 document.querySelectorAll("main .acara p").forEach(e => pecah(e, false));
 const tambah = (sel, ...c) => document.querySelectorAll(sel).forEach(e => e.classList.add(...c));
-tambah("main .gunungan, main .pembatas, main .foto-oval, main .hitung>div, main .galeri>*, main .akhir img", "reveal", "zoom");
+tambah("main .gunungan, main .pembatas, main .pasangan, main .foto-oval, main .hitung>div, main .galeri>*, main .akhir img:not(.hias)", "reveal", "zoom");
 tambah("main .jb, main .mempelai, main .dan, main .sumber, main .kartu .kecil, main .acara>.tombol, main .kecil-tombol, main .acara h3, main .rekening, main .form, main .ulist, main .nama-kecil", "reveal");
-tambah("main .sudut", "fade");
+tambah("main .sudut, main .hias", "fade");
 document.querySelectorAll("main .acara h3").forEach((e, i) => e.classList.add(i % 2 ? "kanan" : "kiri"));
 
 function mulaiReveal() {
@@ -193,6 +208,11 @@ $("btn-buka").addEventListener("click", () => {
   window.scrollTo(0, 0);
   if (audio) { audio.play().catch(() => tombolMusik.classList.add("mati")); tombolMusik.hidden = false; }
   setTimeout(mulaiReveal, 300);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const w = document.createElement("div"); w.className = "kelopak"; w.setAttribute("aria-hidden", "true");
+    w.innerHTML = [1, 2, 3].map(n => `<img class="k k${n}" src="assets/kelopak.png" alt="">`).join("");
+    document.body.appendChild(w);
+  }
 });
 
 // --- Hitung mundur ---
