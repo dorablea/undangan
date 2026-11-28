@@ -160,14 +160,30 @@ if (D.musik) {
   document.body.appendChild(tombolMusik);
 }
 
-// --- Muncul halus saat scroll ---
-const target = document.querySelectorAll("main .bagian > *:not(.sudut), main .galeri > *, main .ulist, main .rekening");
-target.forEach((el, i) => el.classList.add("reveal"));
+// --- Gerak halus saat scroll: per kalimat dan per elemen ---
+const pecah = (el, perKalimat) => {
+  el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(b =>
+    (perKalimat ? b.split(/(?<=[.!?])\s+/) : [b]).map(t => `<span class="kal reveal">${t}</span>`).join("")).join("");
+};
+document.querySelectorAll("main .ayat, main .teks, main .salam").forEach(e => pecah(e, true));
+document.querySelectorAll("main .acara p").forEach(e => pecah(e, false));
+const tambah = (sel, ...c) => document.querySelectorAll(sel).forEach(e => e.classList.add(...c));
+tambah("main .gunungan, main .pembatas, main .foto-oval, main .hitung>div, main .galeri>*, main .akhir img", "reveal", "zoom");
+tambah("main .jb, main .mempelai, main .dan, main .sumber, main .kartu .kecil, main .acara>.tombol, main .kecil-tombol, main .acara h3, main .rekening, main .form, main .ulist, main .nama-kecil", "reveal");
+tambah("main .sudut", "fade");
+document.querySelectorAll("main .acara h3").forEach((e, i) => e.classList.add(i % 2 ? "kanan" : "kiri"));
+
 function mulaiReveal() {
-  if (!("IntersectionObserver" in window)) { target.forEach(e => e.classList.add("tampil")); return; }
-  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("tampil"); io.unobserve(e.target); } }),
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  target.forEach(e => io.observe(e));
+  const els = document.querySelectorAll("main .reveal, main .fade");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("tampil")); return; }
+  const io = new IntersectionObserver((es) => {
+    let k = 0;
+    es.forEach(e => { if (e.isIntersecting) {
+      e.target.style.transitionDelay = Math.min(k++, 8) * 130 + "ms";   // muncul berurutan
+      e.target.classList.add("tampil"); io.unobserve(e.target);
+    } });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => io.observe(e));
 }
 
 // --- Tombol buka ---
