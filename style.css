@@ -39,8 +39,8 @@ main{max-width:520px;margin:0 auto}
 .mempelai{font-family:"Allura",cursive;font-weight:400;font-size:2.6rem;line-height:1.2}
 .dan{font-family:"Allura",cursive;color:var(--teal);font-size:2rem}
 
-.acara-wrap{padding:7rem 2rem}
-.sudut{position:absolute;width:30%;z-index:0}
+.acara-wrap{padding:calc(26% + 2.5rem) 2rem}
+.sudut{position:absolute;width:26%;z-index:0}
 .sudut.atas{top:0;right:0}
 .sudut.bawah{bottom:0;left:0;transform:rotate(180deg)}
 .acara-wrap>*:not(.sudut){position:relative;z-index:1}
