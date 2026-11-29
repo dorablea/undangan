@@ -156,7 +156,7 @@ main{overflow-x:clip}
 
 
 /* ---- latar ornamen tipis ---- */
-main{background:var(--krem) url(assets/pola.png) repeat;background-size:320px auto}
+main{background:var(--krem) url(assets/pola.png) repeat;background-size:100% auto}
 
 
 /* ---- Instagram ---- */
