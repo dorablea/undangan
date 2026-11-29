@@ -212,6 +212,26 @@ if (D.musik) {
   document.body.appendChild(tombolMusik);
 }
 
+// --- Bingkai kotak acara (bentuk dari desain, digambar sesuai ukuran kotak) ---
+const NS = "http://www.w3.org/2000/svg";
+document.querySelectorAll("main .acara").forEach(el => {
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "tiket"); svg.setAttribute("aria-hidden", "true");
+  el.prepend(svg);
+  const R = (c, b) => (c * c) / (8 * b) + b / 2;          // radius busur dari panjang tali & tinggi lengkung
+  const gambar = () => {
+    const W = el.clientWidth, H = el.clientHeight, b = 20, d = 7, s = Math.max(16, Math.min(32, H * 0.16));
+    const x0 = b, x1 = W + b, c1 = H - 2 * s, s2 = s + d * 0.8, c2 = H - 2 * s2;
+    svg.setAttribute("viewBox", `0 0 ${W + 2 * b} ${H}`);
+    const luar = `M${x0} 0H${x1}V${s}A${R(c1, b)} ${R(c1, b)} 0 0 1 ${x1} ${H - s}V${H}H${x0}V${H - s}A${R(c1, b)} ${R(c1, b)} 0 0 1 ${x0} ${s}Z`;
+    const a = x0 + d, z = x1 - d, t = d, u = H - d;
+    const dalam = `M${a} ${t}H${z}V${s2}A${R(c2, b)} ${R(c2, b)} 0 0 1 ${z} ${H - s2}V${u}H${a}V${H - s2}A${R(c2, b)} ${R(c2, b)} 0 0 1 ${a} ${s2}Z`;
+    svg.innerHTML = `<path d="${luar}" fill="#fbf8f2" fill-opacity=".92" stroke="#589F9C" stroke-width="1.3"/><path d="${dalam}" fill="none" stroke="#589F9C" stroke-width="1.1"/>`;
+  };
+  gambar();
+  if ("ResizeObserver" in window) new ResizeObserver(gambar).observe(el);
+});
+
 // --- Gerak halus saat scroll: per kalimat dan per elemen ---
 const pecah = (el, perKalimat) => {
   el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(b =>
