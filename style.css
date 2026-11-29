@@ -14,7 +14,7 @@ img{max-width:100%;display:block}
 .oval{position:relative;width:min(88vw,400px,calc((100dvh - 9rem)*.75));aspect-ratio:926/1233;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12% 16%;gap:.4rem;z-index:2}
 .oval::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/bingkai-tali.png) center/100% 100% no-repeat}
 .oval::after{content:"";position:absolute;inset:3.5%;border-radius:50%;background:var(--krem);z-index:-2}
-.judul{position:relative;z-index:3;background:var(--krem);border:1px solid var(--emas);border-radius:2rem;padding:.45rem 1.5rem;margin-bottom:.9rem;font-family:"Cormorant SC",serif;letter-spacing:.1em;font-size:.95rem;box-shadow:0 4px 14px rgba(31,42,68,.12)}
+.judul{position:relative;z-index:3;margin-top:1rem;margin-bottom:.6rem;font-family:"Cormorant SC",serif;letter-spacing:.14em;font-size:.95rem}
 .nama{font-family:"Allura",cursive;font-weight:400;font-size:clamp(3rem,15vw,4.4rem);line-height:.95;margin:1rem 0;display:flex;flex-direction:column}
 .nama span{font-size:.6em;align-self:center}
 .nama{align-items:center}
