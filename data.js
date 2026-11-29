@@ -11,14 +11,11 @@ const DATA = {
   ayat: "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.",
   sumberAyat: "QS. Ar-Rum: 21",
 
-  salamBuka: "Assalamu’alaikum Warahmatullahi Wabarakatuh",
-  pembuka: "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:",
 
-  wanita: { nama: "Salsabila Aqifa", ortu: "Putri dari Bapak Adi & Ibu Lina" },
-  pria:   { nama: "Adimas Ryuga",    ortu: "Putra dari Bapak Adi & Ibu Lina" },  // <- ganti nama orang tua mempelai pria
+  wanita: { nama: "Salsabila Aqifa", ortu: "Putri dari Bapak Adi & Ibu Lina", instagram: "xxxx" },
+  pria:   { nama: "Adimas Ryuga",    ortu: "Putra dari Bapak Adi & Ibu Lina", instagram: "xxxx" },  // <- ganti nama orang tua. instagram: tulis username saja tanpa @ (kosongkan "" untuk menyembunyikan)
 
   penutup: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.",
-  salamTutup: "Wassalamu’alaikum Warahmatullahi Wabarakatuh",
 
   // Mau tambah acara? Salin satu blok { ... }, lalu tempel di bawahnya.
   acara: [
@@ -56,9 +53,16 @@ const DATA = {
   // Contoh 0812-3456-7890 menjadi "6281234567890". Kosongkan "" untuk menyembunyikan.
   whatsapp: "6281234567890",
 
-  // Amplop digital / hadiah. Kosongkan [] untuk menyembunyikan.
+  // Wedding Gift: teks pengantar, catatan di dalam pop-up, dan alamat pengiriman kado.
+  kado: {
+    pengantar: "Doa restu Anda sudah menjadi hadiah terindah. Bila berkenan berbagi tanda kasih, silakan melalui tombol di bawah ini.",
+    catatan: "Terima kasih atas doa dan hadiah yang Anda berikan. Semoga menjadi berkah untuk kita semua.",
+    alamat: [ { label: "Kediaman Mempelai Wanita", teks: "Jl. Anggrek, RT 01 RW 10, Ds. Turirejo, Demak" } ]   // kosongkan [] kalau tidak mau tab Send Gift
+  },
+
+  // Rekening untuk tab Transfer. qr: isi "assets/qr-bca.png" kalau punya gambar QR. Kosongkan [] kalau tidak ada.
   hadiah: [
-    { bank: "BCA", nomor: "1234567890", nama: "Salsabila Aqifa" },
-    { bank: "DANA", nomor: "081234567890", nama: "Adimas Ryuga" }
+    { bank: "BCA", nomor: "1234567890", nama: "Salsabila Aqifa", qr: "" },
+    { bank: "DANA", nomor: "081234567890", nama: "Adimas Ryuga", qr: "" }
   ]
 };

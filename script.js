@@ -11,10 +11,12 @@ $("cv-tgl").textContent = D.tanggalTampil;
 $("cv-tamu").textContent = tamu || "Tamu Undangan";
 
 // --- Potongan HTML ---
-const foto = (src, nama, ortu) => `
+const ikon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
+const foto = (src, nama, ortu, ig) => `
   <div class="mempelai-kolom">
     ${src ? `<div class="foto-oval"><img src="${src}" alt="${nama}"></div>` : ""}
     <h2 class="mempelai">${nama}</h2><p class="kecil">${ortu}</p>
+    ${ig ? `<a class="ig" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">${ikon}@${esc(ig)}</a>` : ""}
   </div>`;
 
 const acara = D.acara.map(a => `<div class="acara"><h3>${a.judul}</h3><p>${a.hari}<br>${a.jam}</p></div>`).join("");
@@ -26,16 +28,17 @@ const slotFoto = [0, 1, 2, 3].map(i => D.galeri[i]
 const k = D.kalender;
 const linkKalender = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(k.judul)}&dates=${k.mulai}/${k.selesai}&ctz=Asia/Jakarta&location=${encodeURIComponent(D.tempat.alamat)}`;
 
-const hadiah = D.hadiah.length ? `
+const kado = D.kado || { pengantar: "", catatan: "", alamat: [] };
+const adaGift = D.hadiah.length || kado.alamat.length;
+const hadiah = adaGift ? `
 <section class="bagian hadiah-sec">
   <img class="hias a-daun" src="assets/daun-sudut.png" alt="">
-  <h2 class="jb">Amplop Digital</h2>
-  <p class="teks">Doa restu Anda sudah menjadi hadiah terindah. Namun bila ingin memberi tanda kasih, dapat melalui:</p>
-  ${D.hadiah.map(h => `<div class="rekening"><b>${h.bank}</b><span>${h.nomor}</span><small>a.n. ${h.nama}</small>
-    <button class="salin" data-nomor="${h.nomor}">Salin nomor</button></div>`).join("")}
-  ${D.whatsapp ? `<div class="form konf"><p class="teks">Sudah mengirim? Kabari kami agar bisa kami ucapkan terima kasih.</p>
+  <h2 class="jb">Wedding Gift</h2>
+  <p class="teks">${kado.pengantar}</p>
+  <button class="tombol" id="btn-gift">Kirim Wedding Gift</button>
+  ${D.whatsapp ? `<div class="konf"><h3 class="konf-judul">Konfirmasi Kirim Wedding Gift</h3><div class="form">
     <input id="h-nama" maxlength="40" placeholder="Nama pengirim" value="${esc(tamu)}">
-    <button class="tombol" id="h-kirim">Konfirmasi lewat WhatsApp</button></div>` : ""}
+    <button class="tombol" id="h-kirim">Konfirmasi lewat WhatsApp</button></div></div>` : ""}
 </section>` : "";
 
 $("isi").innerHTML = `
@@ -55,13 +58,9 @@ $("isi").innerHTML = `
 
 <section class="bagian kartu">
   <img class="bunga-pojok" src="assets/bunga-sudut.png" alt="">
-  <p class="salam">${D.salamBuka}</p>
-  <p class="teks">${D.pembuka}</p>
-  ${foto(D.wanita_foto, D.wanita.nama, D.wanita.ortu)}
+  ${foto(D.wanita_foto, D.wanita.nama, D.wanita.ortu, D.wanita.instagram)}
   <p class="dan">&amp;</p>
-  ${foto(D.pria_foto, D.pria.nama, D.pria.ortu)}
-  <p class="teks">${D.penutup}</p>
-  <p class="salam">${D.salamTutup}</p>
+  ${foto(D.pria_foto, D.pria.nama, D.pria.ortu, D.pria.instagram)}
   <img class="hias a-kartu" src="assets/bunga-sudut.png" alt="">
   <img class="hias a-mawar" src="assets/mawar.png" alt="">
   <img class="hias a-peoni" src="assets/peoni.png" alt="">
@@ -108,6 +107,7 @@ ${hadiah}
 <footer class="bagian akhir tint teal">
   <img class="hias a-ranting-l" src="assets/daun-ranting.png" alt="">
   <img class="hias a-ranting-r" src="assets/daun-ranting.png" alt="">
+  <p class="teks">${D.penutup}</p>
   <img src="assets/buket.png" alt="">
   <p class="nama-kecil">${D.panggilan.wanita} &amp; ${D.panggilan.pria}</p>
 </footer>`;
@@ -152,17 +152,54 @@ $("f-kirim").onclick = async () => {
 };
 tampil();
 
-// --- Konfirmasi amplop ke WhatsApp ---
+// --- Konfirmasi kirim wedding gift ke WhatsApp ---
 const hk = $("h-kirim");
 if (hk) hk.onclick = () => {
   const n = $("h-nama").value.trim() || "(nama)";
-  const t = `Assalamu’alaikum, saya ${n} sudah mengirim amplop digital untuk pernikahan ${D.panggilan.wanita} & ${D.panggilan.pria}. Semoga menjadi berkah.`;
+  const t = `Assalamu’alaikum, saya ${n} sudah mengirim wedding gift untuk pernikahan ${D.panggilan.wanita} & ${D.panggilan.pria}. Semoga menjadi berkah.`;
   window.open(`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(t)}`, "_blank");
 };
-document.querySelectorAll(".salin").forEach(b => b.onclick = async () => {
-  try { await navigator.clipboard.writeText(b.dataset.nomor); b.textContent = "Tersalin ✓"; } catch { b.textContent = b.dataset.nomor; }
-  setTimeout(() => b.textContent = "Salin nomor", 2000);
-});
+
+// --- Pop-up Wedding Gift (Transfer / Send Gift) ---
+if (adaGift) {
+  const rek = D.hadiah.map((h, i) => `<div class="m-isi"><small>${h.bank}</small><b>${h.nomor}</b><span>a.n. ${h.nama}</span>
+    <div class="m-aksi"><button class="m-btn" data-salin="${esc(h.nomor)}" data-label="Salin nomor">Salin nomor</button>
+    ${h.qr ? `<button class="m-btn" data-qr="qr-${i}">Lihat QR</button>` : ""}</div>
+    ${h.qr ? `<img class="m-qr" id="qr-${i}" src="${h.qr}" alt="QR ${esc(h.bank)}" hidden>` : ""}</div>`).join("");
+  const alm = kado.alamat.map(a => `<div class="m-isi"><small>${a.label}</small><span class="m-alamat">${a.teks}</span>
+    <div class="m-aksi"><button class="m-btn" data-salin="${esc(a.teks)}" data-label="Salin alamat">Salin alamat</button></div></div>`).join("");
+  const dua = D.hadiah.length && kado.alamat.length;
+  const m = document.createElement("div");
+  m.className = "modal"; m.hidden = true;
+  m.innerHTML = `<div class="m-kartu" role="dialog" aria-modal="true" aria-labelledby="m-judul">
+    <button class="m-tutup" aria-label="Tutup">×</button>
+    <span class="m-label">WEDDING GIFT</span>
+    <h2 id="m-judul">Send your gift</h2><div class="m-garis"></div>
+    ${kado.catatan ? `<p class="m-catatan">${kado.catatan}</p>` : ""}
+    ${dua ? `<div class="m-tab"><button class="aktif" data-tab="tf">Transfer</button><button data-tab="kado">Send Gift</button></div>` : ""}
+    <p class="m-ket" id="m-ket"></p>
+    <div id="p-tf" ${D.hadiah.length ? "" : "hidden"}>${rek}</div>
+    <div id="p-kado" ${D.hadiah.length ? "hidden" : ""}>${alm}</div></div>`;
+  document.body.appendChild(m);
+  const ket = { tf: "Transfer langsung ke rekening berikut", kado: "Kirim hadiah ke alamat berikut" };
+  const tab = (t) => {
+    $("p-tf").hidden = t !== "tf"; $("p-kado").hidden = t !== "kado"; $("m-ket").textContent = ket[t];
+    m.querySelectorAll(".m-tab button").forEach(b => b.classList.toggle("aktif", b.dataset.tab === t));
+  };
+  tab(D.hadiah.length ? "tf" : "kado");
+  const buka = () => { m.hidden = false; document.body.classList.add("modal-buka"); m.querySelector(".m-tutup").focus(); };
+  const tutup = () => { m.hidden = true; document.body.classList.remove("modal-buka"); $("btn-gift").focus(); };
+  $("btn-gift").onclick = buka;
+  m.querySelector(".m-tutup").onclick = tutup;
+  m.addEventListener("click", e => { if (e.target === m) tutup(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !m.hidden) tutup(); });
+  m.querySelectorAll(".m-tab button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+  m.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => { const q = $(b.dataset.qr); q.hidden = !q.hidden; });
+  m.querySelectorAll("[data-salin]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = "Tersalin ✓"; } catch { b.textContent = "Salin manual"; }
+    setTimeout(() => b.textContent = b.dataset.label, 2000);
+  });
+}
 
 // --- Musik ---
 let audio = null, tombolMusik = null;
@@ -183,8 +220,8 @@ const pecah = (el, perKalimat) => {
 document.querySelectorAll("main .ayat, main .teks, main .salam").forEach(e => pecah(e, true));
 document.querySelectorAll("main .acara p").forEach(e => pecah(e, false));
 const tambah = (sel, ...c) => document.querySelectorAll(sel).forEach(e => e.classList.add(...c));
-tambah("main .gunungan, main .pembatas, main .pasangan, main .foto-oval, main .hitung>div, main .galeri>*, main .akhir img:not(.hias)", "reveal", "zoom");
-tambah("main .jb, main .mempelai, main .dan, main .sumber, main .kartu .kecil, main .acara>.tombol, main .kecil-tombol, main .acara h3, main .rekening, main .form, main .ulist, main .nama-kecil", "reveal");
+tambah("main .gunungan, main .pembatas, main .pasangan, main .acara, main .foto-oval, main .hitung>div, main .galeri>*, main .akhir img:not(.hias)", "reveal", "zoom");
+tambah("main .jb, main .mempelai, main .dan, main .sumber, main .kartu .kecil, main .acara>.tombol, main .kecil-tombol, main .acara h3, main .rekening, main .form, main .ulist, main .nama-kecil, main .ig, main #btn-gift, main .konf-judul", "reveal");
 tambah("main .sudut, main .hias", "fade");
 document.querySelectorAll("main .acara h3").forEach((e, i) => e.classList.add(i % 2 ? "kanan" : "kiri"));
 
@@ -208,11 +245,6 @@ $("btn-buka").addEventListener("click", () => {
   window.scrollTo(0, 0);
   if (audio) { audio.play().catch(() => tombolMusik.classList.add("mati")); tombolMusik.hidden = false; }
   setTimeout(mulaiReveal, 300);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const w = document.createElement("div"); w.className = "kelopak"; w.setAttribute("aria-hidden", "true");
-    w.innerHTML = [1, 2, 3].map(n => `<img class="k k${n}" src="assets/kelopak.png" alt="">`).join("");
-    document.body.appendChild(w);
-  }
 });
 
 // --- Hitung mundur ---
