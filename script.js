@@ -5,7 +5,6 @@ const tamu = new URLSearchParams(location.search).get("to") || "";
 document.documentElement.classList.add("js");
 
 // --- Cover ---
-$("cv-judul").textContent = D.judul;
 $("cv-nama").innerHTML = `${D.panggilan.wanita}<span>&amp;</span>${D.panggilan.pria}`;
 $("cv-tgl").textContent = D.tanggalTampil;
 $("cv-tamu").textContent = tamu || "Tamu Undangan";
