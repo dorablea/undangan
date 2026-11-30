@@ -197,3 +197,12 @@ body.modal-buka{overflow:hidden}
 /* ---- bingkai kotak acara ---- */
 .acara{position:relative;isolation:isolate;padding:1.4rem 1.2rem 1.5rem;margin:0 1rem 1.8rem}
 .tiket{position:absolute;left:-20px;top:0;width:calc(100% + 40px);height:100%;z-index:-1;overflow:visible;pointer-events:none}
+
+/* ---- rapikan cover (tanpa judul) ---- */
+.oval{gap:0;padding:14% 15% 13%}
+.nama{font-size:clamp(3.4rem,17vw,5rem);margin:0 0 1.4rem;gap:.1rem}
+.nama span{font-size:.55em}
+.tgl{font-size:1rem;letter-spacing:.12em;margin:0 0 1.8rem;padding:.5rem 0;border-top:1px solid var(--emas);border-bottom:1px solid var(--emas);width:78%}
+.oval .kecil{margin:0 0 .6rem}
+.kotak-tamu{margin-bottom:.7rem}
+.tombol{margin-top:1.1rem}
